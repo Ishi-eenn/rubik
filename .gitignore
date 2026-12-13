@@ -1,0 +1,26 @@
+# ビルド成果物 (make で再生成できるもの)
+/obj/
+/rubik
+/test_cube
+*.o
+*.d
+
+# デバッグ情報・メモリチェックの出力
+*.dSYM/
+vgcore.*
+*.log
+
+# エディタ / IDE
+.vscode/
+.idea/
+*.swp
+*~
+
+# Claude Code のローカル設定
+.claude
+
+# OS
+.DS_Store
+
+# 課題 PDF
+en.subject.pdf

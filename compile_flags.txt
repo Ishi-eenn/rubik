@@ -1,0 +1,5 @@
+-std=c++17
+-Iinclude
+-DGL_SILENCE_DEPRECATION
+-Wall
+-Wextra
