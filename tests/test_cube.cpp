@@ -10,9 +10,11 @@
 #include "CubieCube.hpp"
 #include "Explain.hpp"
 #include "Move.hpp"
+#include "Pocket.hpp"
 #include "Scramble.hpp"
 #include "Solver.hpp"
 #include "Tables.hpp"
+#include "Thistlethwaite.hpp"
 
 using namespace rubik;
 
@@ -283,6 +285,84 @@ static void testScramble() {
 	CHECK(randomScramble(30, a) == randomScramble(30, b));
 }
 
+// Thistlethwaite: 解けること・各フェーズの後で目標の部分群に入っていること
+static void testThistlethwaite() {
+	std::mt19937 rng(77);
+	int total = 0;
+	const int kTrials = 50;
+	for (int trial = 0; trial < kTrials; ++trial) {
+		CubieCube c = CubieCube::solved();
+		for (int i = 0; i < 40; ++i)
+			c.apply(static_cast<Move>(rng() % kNumMoves));
+		const PhasedSolution sol = solveThistlethwaite(c);
+		CHECK(sol.phaseLengths.size() == 4);
+		const auto steps = splitThistlethwaite(sol.moves, sol.phaseLengths);
+		CHECK(steps.size() == 4);
+
+		CubieCube d = c;
+		d.apply(steps[0].moves);
+		CHECK(measure(d).edgesOriented == 12);
+		d.apply(steps[1].moves);
+		for (Move m : steps[1].moves)
+			CHECK(movePower(m) == 2 || (moveFace(m) != Face::F && moveFace(m) != Face::B));
+		const Progress p2 = measure(d);
+		CHECK(p2.cornersOriented == 8 && p2.middleEdges == 4);
+		d.apply(steps[2].moves);
+		for (Move m : steps[2].moves)
+			CHECK(movePower(m) == 2 || moveFace(m) == Face::U || moveFace(m) == Face::D);
+		const Progress p3 = measure(d);
+		CHECK(p3.edgesInSlice == 12 && p3.cornersInTetrad == 8);
+		for (Move m : steps[3].moves)
+			CHECK(movePower(m) == 2);
+		d.apply(steps[3].moves);
+		CHECK(d.isSolved());
+		// 同じ面の手が続かない (まとめてある)
+		for (size_t i = 1; i < sol.moves.size(); ++i)
+			CHECK(moveFace(sol.moves[i]) != moveFace(sol.moves[i - 1]));
+		total += static_cast<int>(sol.moves.size());
+	}
+	std::cout << "thistlethwaite: avg " << static_cast<double>(total) / kTrials
+	          << " moves" << std::endl;
+	CHECK(solveThistlethwaite(CubieCube::solved()).moves.empty());
+}
+
+// 2x2x2: 解けること・最短であること (短いスクランブルより長くならない)
+static void testPocket() {
+	CHECK(solvePocket(CubieCube::solved()).empty());
+	CHECK(pocketSolved(CubieCube::solved()));
+	// 持ち替え (R L' は 2x2x2 では全体を回しただけ) は完成扱い
+	CHECK(pocketSolved([] {
+		CubieCube c = CubieCube::solved();
+		c.apply(parseSequence("R L'"));
+		return c;
+	}()));
+	CHECK(!pocketSolved(moveCube(makeMove(Face::R, 1))));
+
+	std::mt19937 rng(8);
+	int worst = 0;
+	for (int trial = 0; trial < 300; ++trial) {
+		const int len = trial % 12;
+		std::vector<Move> scr;
+		for (int i = 0; i < len; ++i)
+			scr.push_back(static_cast<Move>(rng() % kNumMoves));
+		CubieCube c = CubieCube::solved();
+		c.apply(scr);
+		const std::vector<Move> sol = solvePocket(c);
+		CHECK(static_cast<int>(sol.size()) <= len); // 最短なのでスクランブル以下
+		CHECK(sol.size() <= 11);                    // 2x2x2 の神の数 (HTM)
+		c.apply(sol);
+		CHECK(pocketSolved(c));
+		worst = std::max(worst, static_cast<int>(sol.size()));
+	}
+	// 1 手のスクランブルは 1 手 (L は R の持ち替えでも解ける)
+	for (Move m = 0; m < kNumMoves; ++m) {
+		CubieCube c = CubieCube::solved();
+		c.apply(m);
+		CHECK(solvePocket(c).size() == 1);
+	}
+	std::cout << "pocket: worst " << worst << " moves" << std::endl;
+}
+
 int main() {
 	testScramble();
 	testSteps();
@@ -294,6 +374,8 @@ int main() {
 	testCoords();
 	testMoveTables();
 	testSolver();
+	testThistlethwaite();
+	testPocket();
 	if (g_fail) {
 		std::cerr << g_fail << " check(s) failed" << std::endl;
 		return EXIT_FAILURE;

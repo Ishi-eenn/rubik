@@ -48,7 +48,9 @@ struct State {
 	std::vector<Step> steps;
 	size_t scrambleCount = 0;
 	size_t solutionCount = 0;
-	size_t phase1Len = 0;
+	std::vector<SolutionStep> plan; // 解法のステップ分け (手の区切り・指標)
+	std::vector<size_t> planStart;  // 各ステップの最初の手 (steps の添字)
+	bool pocket = false;            // 2x2x2: コーナーだけを 2x2 の大きさで描く
 	size_t index = 0;       // 次に (または現在) 回す手
 	double progress = 0;    // 現在の手の進み具合 0..1
 	double waitMs = 0;
@@ -100,9 +102,11 @@ void drawSquare(float cx, float cy, float cz, Vec3i n, float h) {
 }
 
 void drawCubie(const Cubie& c) {
-	const float px = static_cast<float>(c.pos.x);
-	const float py = static_cast<float>(c.pos.y);
-	const float pz = static_cast<float>(c.pos.z);
+	// 2x2x2 はコーナーだけを中心に寄せて描く (位置 ±1 -> ±0.5 でちょうど隙間なく並ぶ)
+	const float scale = g.pocket ? 0.5f : 1.f;
+	const float px = static_cast<float>(c.pos.x) * scale;
+	const float py = static_cast<float>(c.pos.y) * scale;
+	const float pz = static_cast<float>(c.pos.z) * scale;
 	static const Vec3i kFaces[6] = {{1, 0, 0}, {-1, 0, 0}, {0, 1, 0},
 	                                {0, -1, 0}, {0, 0, 1}, {0, 0, -1}};
 	glBegin(GL_QUADS);
@@ -126,6 +130,8 @@ void drawCube() {
 		geo = moveGeometry(g.steps[g.index].move);
 
 	for (const Cubie& c : g.model.cubies()) {
+		if (g.pocket && c.numStickers != 3)
+			continue;
 		if (animating && CubeModel::inLayer(c, geo)) {
 			glPushMatrix();
 			const float angle = static_cast<float>(90.0 * geo.quarterTurns * g.progress);
@@ -153,12 +159,16 @@ void drawText(int x, int y, const std::string& s) {
 }
 
 // 手順を 1 手ずつ色分けして表示 (済み: 灰, 現在: 黄, 未: 白)。幅を超えたら折り返す
-// separator の手の前に区切り "|" を入れる (ステップの境目)
-int drawSequence(int x, int y, size_t from, size_t to, size_t separator) {
+// ステップの境目 (separators に含まれる手の前) に区切り "|" を入れる
+int drawSequence(int x, int y, size_t from, size_t to,
+                 const std::vector<size_t>& separators) {
 	const int lineHeight = 24;
 	int cx = x;
 	for (size_t i = from; i < to; ++i) {
-		if (i == separator && i != from) {
+		bool sep = false;
+		for (size_t s : separators)
+			sep = sep || s == i;
+		if (sep && i != from) {
 			glColor3f(0.35f, 0.75f, 1.0f);
 			drawText(cx, y, "| ");
 			cx += textWidth("| ");
@@ -194,21 +204,34 @@ void drawOverlay() {
 
 	const bool inScramble = g.index < g.scrambleCount;
 	const bool done = g.index >= g.steps.size();
-	const size_t phase2Start = g.scrambleCount + g.phase1Len;
-	const bool inStep1 = !inScramble && g.index < phase2Start;
+
+	// 今どのステップか (空のステップは飛ばす)
+	size_t cur = 0;
+	for (size_t k = 0; k < g.plan.size(); ++k)
+		if (g.planStart[k] <= g.index && !g.plan[k].moves.empty())
+			cur = k;
+	const size_t nSteps = g.plan.size();
+
 	std::string status;
 	if (inScramble)
 		status = "Scramble  " + std::to_string(g.index + 1) + " / " +
 		         std::to_string(g.scrambleCount);
-	else if (!done)
+	else if (!done) {
 		status = "Solve  " + std::to_string(g.index - g.scrambleCount + 1) + " / " +
-		         std::to_string(g.solutionCount) +
-		         (inStep1 ? "     Step 1/2: Orient  (any face turn)"
-		                  : "     Step 2/2: Permute  (U D R2 L2 F2 B2 only)");
-	else
-		status = "Solved in " + std::to_string(g.solutionCount) + " moves  (" +
-		         std::to_string(g.phase1Len) + " + " +
-		         std::to_string(g.solutionCount - g.phase1Len) + ")";
+		         std::to_string(g.solutionCount) + "     ";
+		if (nSteps > 1)
+			status += "Step " + std::to_string(cur + 1) + "/" + std::to_string(nSteps) +
+			          ": " + g.plan[cur].title + "  ";
+		status += "(" + g.plan[cur].moveset + ")";
+	} else {
+		status = "Solved in " + std::to_string(g.solutionCount) + " moves";
+		if (nSteps > 1) {
+			status += "  (";
+			for (size_t k = 0; k < nSteps; ++k)
+				status += (k ? " + " : "") + std::to_string(g.plan[k].moves.size());
+			status += ")";
+		}
+	}
 	if (g.paused)
 		status += "   [PAUSED]";
 	char speed[32];
@@ -218,31 +241,22 @@ void drawOverlay() {
 	glColor3f(1, 1, 1);
 	drawText(20, g.height - 32, status);
 	if (inScramble)
-		drawSequence(20, g.height - 60, 0, g.scrambleCount, g.scrambleCount);
+		drawSequence(20, g.height - 60, 0, g.scrambleCount, {});
 	else
-		drawSequence(20, g.height - 60, g.scrambleCount, g.steps.size(), phase2Start);
+		drawSequence(20, g.height - 60, g.scrambleCount, g.steps.size(), g.planStart);
 
-	// 進み具合のカウンター: Step 1 は「向き」、Step 2 は「位置」。満たしたら緑
-	const Progress p = measure(g.cubie);
-	struct Counter {
-		const char* label;
-		int value, max;
-	};
-	const bool showOrient = inScramble ? false : inStep1;
-	const Counter orient[] = {{"Corners oriented", p.cornersOriented, 8},
-	                          {"Edges oriented", p.edgesOriented, 12},
-	                          {"Middle edges in middle layer", p.middleEdges, 4}};
-	const Counter place[] = {{"Corners placed", p.cornersPlaced, 8},
-	                         {"Edges placed", p.edgesPlaced, 12}};
-	if (!inScramble) {
+	// 進み具合のカウンター: 今のステップの指標を表示。満たしたら緑
+	if (!inScramble && !g.plan.empty()) {
+		const Progress p = measure(g.cubie);
+		const std::vector<Metric>& ms =
+		    done ? g.plan.back().metrics : g.plan[cur].metrics;
 		int x = 20;
-		const Counter* cs = showOrient ? orient : place;
-		const int n = showOrient ? 3 : 2;
-		for (int i = 0; i < n; ++i) {
-			const std::string s = std::string(cs[i].label) + " " +
-			                      std::to_string(cs[i].value) + "/" +
-			                      std::to_string(cs[i].max) + "     ";
-			if (cs[i].value == cs[i].max)
+		for (Metric m : ms) {
+			const MetricInfo& info = metricInfo(m);
+			const int value = metricValue(p, m);
+			const std::string s = std::string(info.label) + " " + std::to_string(value) +
+			                      "/" + std::to_string(info.max) + "     ";
+			if (value == info.max)
 				glColor3f(0.4f, 0.9f, 0.5f);
 			else
 				glColor3f(0.95f, 0.95f, 0.95f);
@@ -279,7 +293,7 @@ void onDisplay() {
 	const GLfloat lightPos[] = {0.4f, 0.8f, 1.0f, 0.0f};
 	glLightfv(GL_LIGHT0, GL_POSITION, lightPos);
 
-	glTranslatef(0, -0.2f, -11.f);
+	glTranslatef(0, -0.2f, g.pocket ? -8.f : -11.f);
 	glRotatef(g.pitch, 1, 0, 0);
 	glRotatef(g.yaw, 0, 1, 0);
 	drawCube();
@@ -373,8 +387,15 @@ void onMotion(int x, int y) {
 } // namespace
 
 void runViewer(int* argc, char** argv, const std::vector<Move>& scramble,
-               const std::vector<Move>& solution, size_t phase1Length) {
-	g.phase1Len = phase1Length;
+               const std::vector<Move>& solution,
+               const std::vector<SolutionStep>& plan, bool pocket) {
+	g.plan = plan;
+	g.pocket = pocket;
+	size_t at = scramble.size();
+	for (const SolutionStep& st : plan) {
+		g.planStart.push_back(at);
+		at += st.moves.size();
+	}
 	for (Move m : scramble)
 		g.steps.push_back({m, true});
 	for (Move m : solution)

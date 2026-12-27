@@ -13,9 +13,11 @@
 #include "CubieCube.hpp"
 #include "Explain.hpp"
 #include "Move.hpp"
+#include "Pocket.hpp"
 #include "Scramble.hpp"
 #include "Solver.hpp"
 #include "Tables.hpp"
+#include "Thistlethwaite.hpp"
 #include "Viewer.hpp"
 
 namespace {
@@ -27,7 +29,12 @@ using std::chrono::milliseconds;
 constexpr milliseconds kTotalBudget{1000};
 constexpr milliseconds kMinSearch{100};
 
+enum class Algo { Kociemba, Thistlethwaite, Best };
+
 struct Options {
+	Algo algo = Algo::Kociemba;
+	bool algoGiven = false;
+	bool pocket = false;  // --2x2
 	bool visual = false;
 	bool steps = false;
 	int generate = 0;     // > 0 ならスクランブルを生成する (その長さ)
@@ -48,7 +55,10 @@ void usage(const char* prog) {
 	    << "  -n, --count <n>       with -g: solve <n> scrambles and print stats\n"
 	    << "      --seed <n>        with -g: random seed (reproducible scrambles)\n"
 	    << "  -t, --time <ms>       search time per cube (default: "
-	    << kTotalBudget.count() << "ms in total)\n";
+	    << kTotalBudget.count() << "ms in total)\n"
+	    << "  -a, --algo <name>     kociemba (default), thistlethwaite, or best\n"
+	    << "                        (best: run both and keep the shorter solution)\n"
+	    << "      --2x2             solve a 2x2x2 cube (optimal solution)\n";
 }
 
 bool parseInt(const char* s, long long lo, long long hi, long long& out) {
@@ -84,6 +94,23 @@ bool parseArgs(int argc, char** argv, Options& opt) {
 			opt.visual = true;
 		else if (a == "-s" || a == "--steps")
 			opt.steps = true;
+		else if (a == "--2x2")
+			opt.pocket = true;
+		else if (a == "-a" || a == "--algo") {
+			if (i + 1 >= argc)
+				return fail("option '" + a + "' needs a value");
+			const std::string name = argv[++i];
+			if (name == "kociemba")
+				opt.algo = Algo::Kociemba;
+			else if (name == "thistlethwaite")
+				opt.algo = Algo::Thistlethwaite;
+			else if (name == "best")
+				opt.algo = Algo::Best;
+			else
+				return fail("unknown algorithm: '" + name +
+				            "' (kociemba, thistlethwaite or best)");
+			opt.algoGiven = true;
+		}
 		else if (a == "-g" || a == "--generate") {
 			if (!value(1, 1000, v)) return false;
 			opt.generate = static_cast<int>(v);
@@ -99,6 +126,11 @@ bool parseArgs(int argc, char** argv, Options& opt) {
 		} else
 			return fail("unknown option: '" + a + "'");
 	}
+
+	if (opt.pocket && opt.algoGiven)
+		return fail("-a is for the 3x3x3 cube (--2x2 always finds the optimal solution)");
+	if (opt.pocket && opt.steps)
+		return fail("-s works with the 3x3x3 cube only");
 
 	const int rest = argc - i;
 	if (opt.generate) {
@@ -124,35 +156,78 @@ milliseconds searchBudget(const Options& opt, Clock::time_point start) {
 	return std::max(kMinSearch, kTotalBudget - elapsed);
 }
 
+struct Result {
+	std::vector<rubik::Move> moves;
+	std::vector<rubik::SolutionStep> steps;
+	std::string algo;
+	std::string note; // -a best: 比べた結果
+};
+
+// 選んだアルゴリズムで解く。t0 は制限時間を数え始めた時刻
+Result solveCube(const rubik::CubieCube& cube, const Options& opt,
+                 Clock::time_point t0) {
+	if (opt.pocket) {
+		std::vector<rubik::Move> moves = rubik::solvePocket(cube);
+		return {moves, rubik::pocketSteps(moves), "2x2x2 optimal", ""};
+	}
+	Result th, ko;
+	if (opt.algo != Algo::Kociemba) {
+		const rubik::PhasedSolution ps = rubik::solveThistlethwaite(cube);
+		th = {ps.moves, rubik::splitThistlethwaite(ps.moves, ps.phaseLengths),
+		      "thistlethwaite", ""};
+	}
+	if (opt.algo != Algo::Thistlethwaite) {
+		rubik::Tables::get(); // 表の生成 (ここで時間を使うので、残りを探索に回す)
+		rubik::Solver solver(searchBudget(opt, t0));
+		std::vector<rubik::Move> moves = solver.solve(cube);
+		ko = {moves, rubik::splitSolution(moves, solver.phase1Length()), "kociemba",
+		      ""};
+	}
+	if (opt.algo == Algo::Kociemba)
+		return ko;
+	if (opt.algo == Algo::Thistlethwaite)
+		return th;
+	const std::string note = "kociemba " + std::to_string(ko.moves.size()) +
+	                         " moves, thistlethwaite " +
+	                         std::to_string(th.moves.size()) + " moves";
+	Result& best = th.moves.size() < ko.moves.size() ? th : ko;
+	best.note = note;
+	return best;
+}
+
+bool isSolvedFor(const Options& opt, const rubik::CubieCube& c) {
+	return opt.pocket ? rubik::pocketSolved(c) : c.isSolved();
+}
+
 // 1 つ解いて、通常どおり 1 行目に解法を出す (+ -s / -v)
 int solveOne(int* argc, char** argv, const Options& opt,
              const std::vector<rubik::Move>& scramble, Clock::time_point start) {
 	rubik::CubieCube cube = rubik::CubieCube::solved();
 	cube.apply(scramble);
 
-	rubik::Tables::get(); // 表の生成 (ここで時間を使うので、残りを探索に回す)
-	rubik::Solver solver(searchBudget(opt, start));
-	const std::vector<rubik::Move> solution = solver.solve(cube);
+	const Result r = solveCube(cube, opt, start);
 
 	if (opt.generate)
 		std::cout << "Scramble: " << rubik::toString(scramble) << "\n";
-	std::cout << rubik::toString(solution) << std::endl;
+	std::cout << rubik::toString(r.moves) << std::endl;
 
-	if (opt.steps)
-		rubik::printSteps(std::cout, cube,
-		                  rubik::splitSolution(solution, solver.phase1Length()));
+	if (opt.steps) {
+		std::cout << "\nAlgorithm: " << r.algo;
+		if (!r.note.empty())
+			std::cout << "  (best of: " << r.note << ")";
+		std::cout << "\n";
+		rubik::printSteps(std::cout, cube, r.steps);
+	}
 	if (opt.visual)
-		rubik::runViewer(argc, argv, scramble, solution,
-		                 static_cast<size_t>(solver.phase1Length()));
+		rubik::runViewer(argc, argv, scramble, r.moves, r.steps, opt.pocket);
 	return 0;
 }
 
 // -g -n: まとめて解いて統計を出す
 int benchmark(const Options& opt, std::mt19937& rng, Clock::time_point start) {
-	rubik::Tables::get();
 	size_t total = 0, best = SIZE_MAX, worst = 0;
 	double maxSec = 0, sumSec = 0;
-	int failures = 0;
+	int failures = 0, thistleWins = 0;
 
 	for (int k = 1; k <= opt.count; ++k) {
 		// 1 個目は表の生成時間も含めて計る (実際に ./rubik を 1 回動かすのと同じ条件)
@@ -160,19 +235,20 @@ int benchmark(const Options& opt, std::mt19937& rng, Clock::time_point start) {
 		const std::vector<rubik::Move> scramble = rubik::randomScramble(opt.generate, rng);
 		rubik::CubieCube cube = rubik::CubieCube::solved();
 		cube.apply(scramble);
-		rubik::Solver solver(opt.timeMs > 0 ? milliseconds(opt.timeMs)
-		                                    : searchBudget(opt, t0));
-		const std::vector<rubik::Move> solution = solver.solve(cube);
+		const Result r = solveCube(cube, opt, t0);
+		const std::vector<rubik::Move>& solution = r.moves;
 		const double sec = std::chrono::duration<double>(Clock::now() - t0).count();
 
 		rubik::CubieCube check = cube;
 		check.apply(solution);
-		const bool ok = check.isSolved();
+		const bool ok = isSolvedFor(opt, check);
 		failures += !ok;
+		thistleWins += r.algo == "thistlethwaite";
 
-		std::printf("#%-4d scramble: %s\n      solution: %s  (%zu moves, %.2fs)%s\n", k,
-		            rubik::toString(scramble).c_str(),
+		std::printf("#%-4d scramble: %s\n      solution: %s  (%zu moves, %.2fs)%s%s\n",
+		            k, rubik::toString(scramble).c_str(),
 		            rubik::toString(solution).c_str(), solution.size(), sec,
+		            r.note.empty() ? "" : ("  [" + r.note + "]").c_str(),
 		            ok ? "" : "  [NOT SOLVED]");
 		total += solution.size();
 		best = std::min(best, solution.size());
@@ -180,11 +256,18 @@ int benchmark(const Options& opt, std::mt19937& rng, Clock::time_point start) {
 		maxSec = std::max(maxSec, sec);
 		sumSec += sec;
 	}
-	std::printf("\n%d scrambles of %d moves: avg %.2f moves (min %zu, max %zu), "
+	std::string algo = opt.pocket ? "2x2x2 optimal"
+	                   : opt.algo == Algo::Kociemba ? "kociemba"
+	                   : opt.algo == Algo::Thistlethwaite
+	                       ? "thistlethwaite"
+	                       : "best (thistlethwaite chosen " +
+	                             std::to_string(thistleWins) + "/" +
+	                             std::to_string(opt.count) + ")";
+	std::printf("\n%d scrambles of %d moves [%s]: avg %.2f moves (min %zu, max %zu), "
 	            "avg %.2fs, max %.2fs%s\n",
-	            opt.count, opt.generate, static_cast<double>(total) / opt.count, best,
-	            worst, sumSec / opt.count, maxSec,
-	            failures ? "  [SOME NOT SOLVED]" : "");
+	            opt.count, opt.generate, algo.c_str(),
+	            static_cast<double>(total) / opt.count, best, worst, sumSec / opt.count,
+	            maxSec, failures ? "  [SOME NOT SOLVED]" : "");
 	return failures ? 1 : 0;
 }
 

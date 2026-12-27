@@ -19,6 +19,9 @@ make re / make clean / make fclean
 ```bash
 make demo       # 下のデモのあと、3D 表示を開く (q で終了)
 make demo-cli   # ターミナルだけのデモ
+make visual     # 3x3x3 を解いて 3D 表示 (ステップ表示つき)
+make visual-2x2 # 2x2x2 を最短で解いて 3D 表示
+make visual VIS_LEN=30 VIS_SEED=7 VIS_ALGO=thistlethwaite   # 長さ・シード・アルゴリズムを変更
 make demo DEMO_N=50 DEMO_LEN=40 DEMO_SEED=7   # 個数・長さ・シードを変更
 ```
 
@@ -60,12 +63,17 @@ $ ./rubik "R2 D' B' D F2 R F2 R2 U L' F2 U' B' L2 R D B' R' B2 L2 F2 L2 R2 U2 D2
 | `-n`, `--count <n>` | `-g` と併用: `<n>` 個まとめて解いて統計を表示 |
 | `--seed <n>` | `-g` と併用: 乱数のシード（同じ値なら同じスクランブル） |
 | `-t`, `--time <ms>` | 1 キューブあたりの探索時間（既定: 起動から合計 1000ms） |
+| `-a`, `--algo <name>` | アルゴリズムの選択: `kociemba`（既定）/ `thistlethwaite` / `best`（両方解いて短い方） |
+| `--2x2` | 2x2x2（ポケットキューブ）を最短手数で解く。`-g` `-n` `-v` と併用可 |
 
 ```bash
 ./rubik -v "R U R' U'"          # 3D 表示
 ./rubik -s "R U R' U' F2 D"     # ステップ分割表示
 ./rubik -g 25 -v -s             # 生成したスクランブルを解いて、説明つきで 3D 表示
 ./rubik -g 30 -n 50             # 50 個解いて平均手数・最大時間を表示
+./rubik -a thistlethwaite -s "R U R' U' F2 D"   # 4 フェーズ法で解いて 4 ステップ表示
+./rubik -a best "R U R' U' F2 D"                # 2 つのアルゴリズムの短い方
+./rubik --2x2 -v "R U R' F2 L D"                # 2x2x2 を最短で解いて 3D 表示
 ```
 
 #### 3D 表示の操作
@@ -104,6 +112,12 @@ Solved in 19 moves (12 + 7).
 
 平均 19.54 手。表の生成は約 0.15 秒、1 回の実行は約 1.0 秒です。
 
+| アルゴリズム | 平均手数 (30 手スクランブル) | 時間 |
+|---|---|---|
+| `kociemba`（既定） | 約 19.5 手 | 約 1.0 秒（時間いっぱい短縮を続ける） |
+| `thistlethwaite` | 約 31 手 | 約 0.01 秒 |
+| `--2x2`（2x2x2, 最短） | 約 8.7 手（最大 11 手） | 表の生成込みで約 0.2 秒 |
+
 ## ファイル構成
 
 ```text
@@ -113,6 +127,8 @@ include/  src/
   Coord         キューブ <-> 整数座標の変換
   Tables        移動表・枝刈り表の生成
   Solver        2 フェーズ法の探索
+  Thistlethwaite  4 フェーズ法 (-a thistlethwaite)
+  Pocket        2x2x2 の最短解ソルバー (--2x2)
   Explain       ステップ分割と進み具合の計測 (-s)
   Scramble      ランダムスクランブル生成 (-g)
   CubeModel     3D 描画用の幾何モデル (OpenGL 非依存)

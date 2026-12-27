@@ -58,6 +58,10 @@ echo "-- options"
 run "-s (steps)"                 "$BIN" -s "$MIX"
 run "-g 30 (generate)"           "$BIN" -g 30 --seed 1
 run "-g 30 -n 3 (benchmark)"     "$BIN" -g 30 -n 3 -t 100
+run "-a thistlethwaite -s"       "$BIN" -a thistlethwaite -s "$MIX"
+run "-a best"                    "$BIN" -a best -t 100 "$MIX"
+run "--2x2"                      "$BIN" --2x2 "$MIX"
+run "--2x2 -g 20 -n 3"           "$BIN" --2x2 -g 20 -n 3
 echo "-- errors"
 run "invalid move (M)"           "$BIN" "R M U"
 run "invalid modifier (U2')"     "$BIN" "R U2'"
@@ -65,6 +69,8 @@ run "no argument"                "$BIN"
 run "unknown option (-x)"        "$BIN" -x "R"
 run "invalid value (-g abc)"     "$BIN" -g abc
 run "-n with -v"                 "$BIN" -g 20 -n 2 -v
+run "unknown algorithm"          "$BIN" -a foo "R"
+run "--2x2 with -s"              "$BIN" --2x2 -s "R"
 echo "-- unit tests"
 run "test_cube"                  "$TEST_BIN"
 

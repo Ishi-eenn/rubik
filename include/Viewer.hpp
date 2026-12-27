@@ -1,18 +1,19 @@
 #pragma once
 
-#include <cstddef>
 #include <vector>
 
+#include "Explain.hpp"
 #include "Move.hpp"
 
 namespace rubik {
 
 // 完成状態からスクランブルを再生し、続けて解法をアニメーション表示する。
-// 解法の先頭 phase1Length 手を Step 1 (Orient)、残りを Step 2 (Permute) として示す。
+// plan のステップ (タイトル・使える手・進み具合の指標) を、解法の区切りとして示す。
+// pocket が true なら 2x2x2 として描く (コーナーだけ)。
 // ウィンドウを閉じるとプロセスごと終了する (GLUT の仕様で戻ってこない)。
 [[noreturn]] void runViewer(int* argc, char** argv,
                             const std::vector<Move>& scramble,
                             const std::vector<Move>& solution,
-                            size_t phase1Length);
+                            const std::vector<SolutionStep>& plan, bool pocket);
 
 } // namespace rubik
