@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 330" width="860" height="330" role="img" font-family="'Hiragino Sans','Noto Sans JP','Yu Gothic',Meiryo,sans-serif">
+<title>上から見たキュービーの位置と番号。U層、中段、D層の3枚</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#52606d"/></marker></defs>
+<rect width="860" height="330" rx="10" fill="#fff"/>
+<text x="150" y="28" font-size="15" text-anchor="middle" font-weight="bold" fill="#1f2933" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">U層（上段）</text>
+<rect x="25" y="42" width="80" height="70" rx="5" fill="#eef4ff" stroke="#3b6fc4" stroke-width="1.5"/>
+<text x="65.0" y="72.5" font-size="14" text-anchor="middle" fill="#1f2933" font-weight="bold">ULB</text>
+<text x="65.0" y="91.5" font-size="14" text-anchor="middle" fill="#1f2933">2</text>
+<rect x="109" y="42" width="80" height="70" rx="5" fill="#e8f6ec" stroke="#2e8b57" stroke-width="1.5"/>
+<text x="149.0" y="72.5" font-size="14" text-anchor="middle" fill="#1f2933" font-weight="bold">UB</text>
+<text x="149.0" y="91.5" font-size="14" text-anchor="middle" fill="#1f2933">3</text>
+<rect x="193" y="42" width="80" height="70" rx="5" fill="#eef4ff" stroke="#3b6fc4" stroke-width="1.5"/>
+<text x="233.0" y="72.5" font-size="14" text-anchor="middle" fill="#1f2933" font-weight="bold">UBR</text>
+<text x="233.0" y="91.5" font-size="14" text-anchor="middle" fill="#1f2933">3</text>
+<rect x="25" y="116" width="80" height="70" rx="5" fill="#e8f6ec" stroke="#2e8b57" stroke-width="1.5"/>
+<text x="65.0" y="146.5" font-size="14" text-anchor="middle" fill="#1f2933" font-weight="bold">UL</text>
+<text x="65.0" y="165.5" font-size="14" text-anchor="middle" fill="#1f2933">2</text>
+<rect x="109" y="116" width="80" height="70" rx="5" fill="#f3f4f6" stroke="#8a929e" stroke-width="1.5"/>
+<text x="149.0" y="156.0" font-size="14" text-anchor="middle" fill="#1f2933">U</text>
+<rect x="193" y="116" width="80" height="70" rx="5" fill="#e8f6ec" stroke="#2e8b57" stroke-width="1.5"/>
+<text x="233.0" y="146.5" font-size="14" text-anchor="middle" fill="#1f2933" font-weight="bold">UR</text>
+<text x="233.0" y="165.5" font-size="14" text-anchor="middle" fill="#1f2933">0</text>
+<rect x="25" y="190" width="80" height="70" rx="5" fill="#eef4ff" stroke="#3b6fc4" stroke-width="1.5"/>
+<text x="65.0" y="220.5" font-size="14" text-anchor="middle" fill="#1f2933" font-weight="bold">UFL</text>
+<text x="65.0" y="239.5" font-size="14" text-anchor="middle" fill="#1f2933">1</text>
+<rect x="109" y="190" width="80" height="70" rx="5" fill="#e8f6ec" stroke="#2e8b57" stroke-width="1.5"/>
+<text x="149.0" y="220.5" font-size="14" text-anchor="middle" fill="#1f2933" font-weight="bold">UF</text>
+<text x="149.0" y="239.5" font-size="14" text-anchor="middle" fill="#1f2933">1</text>
+<rect x="193" y="190" width="80" height="70" rx="5" fill="#eef4ff" stroke="#3b6fc4" stroke-width="1.5"/>
+<text x="233.0" y="220.5" font-size="14" text-anchor="middle" fill="#1f2933" font-weight="bold">URF</text>
+<text x="233.0" y="239.5" font-size="14" text-anchor="middle" fill="#1f2933">0</text>
+<text x="150" y="282" font-size="12" text-anchor="middle" font-weight="normal" fill="#1f2933" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">手前（F面）</text>
+<text x="430" y="28" font-size="15" text-anchor="middle" font-weight="bold" fill="#1f2933" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">中段</text>
+<rect x="305" y="42" width="80" height="70" rx="5" fill="#e8f6ec" stroke="#2e8b57" stroke-width="1.5"/>
+<text x="345.0" y="72.5" font-size="14" text-anchor="middle" fill="#1f2933" font-weight="bold">BL</text>
+<text x="345.0" y="91.5" font-size="14" text-anchor="middle" fill="#1f2933">10</text>
+<rect x="389" y="42" width="80" height="70" rx="5" fill="#f3f4f6" stroke="#8a929e" stroke-width="1.5"/>
+<text x="429.0" y="82.0" font-size="14" text-anchor="middle" fill="#1f2933">B</text>
+<rect x="473" y="42" width="80" height="70" rx="5" fill="#e8f6ec" stroke="#2e8b57" stroke-width="1.5"/>
+<text x="513.0" y="72.5" font-size="14" text-anchor="middle" fill="#1f2933" font-weight="bold">BR</text>
+<text x="513.0" y="91.5" font-size="14" text-anchor="middle" fill="#1f2933">11</text>
+<rect x="305" y="116" width="80" height="70" rx="5" fill="#f3f4f6" stroke="#8a929e" stroke-width="1.5"/>
+<text x="345.0" y="156.0" font-size="14" text-anchor="middle" fill="#1f2933">L</text>
+<rect x="473" y="116" width="80" height="70" rx="5" fill="#f3f4f6" stroke="#8a929e" stroke-width="1.5"/>
+<text x="513.0" y="156.0" font-size="14" text-anchor="middle" fill="#1f2933">R</text>
+<rect x="305" y="190" width="80" height="70" rx="5" fill="#e8f6ec" stroke="#2e8b57" stroke-width="1.5"/>
+<text x="345.0" y="220.5" font-size="14" text-anchor="middle" fill="#1f2933" font-weight="bold">FL</text>
+<text x="345.0" y="239.5" font-size="14" text-anchor="middle" fill="#1f2933">9</text>
+<rect x="389" y="190" width="80" height="70" rx="5" fill="#f3f4f6" stroke="#8a929e" stroke-width="1.5"/>
+<text x="429.0" y="230.0" font-size="14" text-anchor="middle" fill="#1f2933">F</text>
+<rect x="473" y="190" width="80" height="70" rx="5" fill="#e8f6ec" stroke="#2e8b57" stroke-width="1.5"/>
+<text x="513.0" y="220.5" font-size="14" text-anchor="middle" fill="#1f2933" font-weight="bold">FR</text>
+<text x="513.0" y="239.5" font-size="14" text-anchor="middle" fill="#1f2933">8</text>
+<text x="430" y="282" font-size="12" text-anchor="middle" font-weight="normal" fill="#1f2933" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">手前（F面）</text>
+<text x="710" y="28" font-size="15" text-anchor="middle" font-weight="bold" fill="#1f2933" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">D層（下段）</text>
+<rect x="585" y="42" width="80" height="70" rx="5" fill="#eef4ff" stroke="#3b6fc4" stroke-width="1.5"/>
+<text x="625.0" y="72.5" font-size="14" text-anchor="middle" fill="#1f2933" font-weight="bold">DBL</text>
+<text x="625.0" y="91.5" font-size="14" text-anchor="middle" fill="#1f2933">6</text>
+<rect x="669" y="42" width="80" height="70" rx="5" fill="#e8f6ec" stroke="#2e8b57" stroke-width="1.5"/>
+<text x="709.0" y="72.5" font-size="14" text-anchor="middle" fill="#1f2933" font-weight="bold">DB</text>
+<text x="709.0" y="91.5" font-size="14" text-anchor="middle" fill="#1f2933">7</text>
+<rect x="753" y="42" width="80" height="70" rx="5" fill="#eef4ff" stroke="#3b6fc4" stroke-width="1.5"/>
+<text x="793.0" y="72.5" font-size="14" text-anchor="middle" fill="#1f2933" font-weight="bold">DRB</text>
+<text x="793.0" y="91.5" font-size="14" text-anchor="middle" fill="#1f2933">7</text>
+<rect x="585" y="116" width="80" height="70" rx="5" fill="#e8f6ec" stroke="#2e8b57" stroke-width="1.5"/>
+<text x="625.0" y="146.5" font-size="14" text-anchor="middle" fill="#1f2933" font-weight="bold">DL</text>
+<text x="625.0" y="165.5" font-size="14" text-anchor="middle" fill="#1f2933">6</text>
+<rect x="669" y="116" width="80" height="70" rx="5" fill="#f3f4f6" stroke="#8a929e" stroke-width="1.5"/>
+<text x="709.0" y="156.0" font-size="14" text-anchor="middle" fill="#1f2933">D</text>
+<rect x="753" y="116" width="80" height="70" rx="5" fill="#e8f6ec" stroke="#2e8b57" stroke-width="1.5"/>
+<text x="793.0" y="146.5" font-size="14" text-anchor="middle" fill="#1f2933" font-weight="bold">DR</text>
+<text x="793.0" y="165.5" font-size="14" text-anchor="middle" fill="#1f2933">4</text>
+<rect x="585" y="190" width="80" height="70" rx="5" fill="#eef4ff" stroke="#3b6fc4" stroke-width="1.5"/>
+<text x="625.0" y="220.5" font-size="14" text-anchor="middle" fill="#1f2933" font-weight="bold">DLF</text>
+<text x="625.0" y="239.5" font-size="14" text-anchor="middle" fill="#1f2933">5</text>
+<rect x="669" y="190" width="80" height="70" rx="5" fill="#e8f6ec" stroke="#2e8b57" stroke-width="1.5"/>
+<text x="709.0" y="220.5" font-size="14" text-anchor="middle" fill="#1f2933" font-weight="bold">DF</text>
+<text x="709.0" y="239.5" font-size="14" text-anchor="middle" fill="#1f2933">5</text>
+<rect x="753" y="190" width="80" height="70" rx="5" fill="#eef4ff" stroke="#3b6fc4" stroke-width="1.5"/>
+<text x="793.0" y="220.5" font-size="14" text-anchor="middle" fill="#1f2933" font-weight="bold">DFR</text>
+<text x="793.0" y="239.5" font-size="14" text-anchor="middle" fill="#1f2933">4</text>
+<text x="710" y="282" font-size="12" text-anchor="middle" font-weight="normal" fill="#1f2933" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">手前（F面）</text>
+<rect x="250" y="301" width="16" height="16" rx="3" fill="#eef4ff" stroke="#3b6fc4"/>
+<text x="273" y="314" font-size="13" text-anchor="start" font-weight="normal" fill="#1f2933" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">コーナー</text>
+<rect x="370" y="301" width="16" height="16" rx="3" fill="#e8f6ec" stroke="#2e8b57"/>
+<text x="393" y="314" font-size="13" text-anchor="start" font-weight="normal" fill="#1f2933" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">エッジ</text>
+<rect x="480" y="301" width="16" height="16" rx="3" fill="#f3f4f6" stroke="#8a929e"/>
+<text x="503" y="314" font-size="13" text-anchor="start" font-weight="normal" fill="#1f2933" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">センター（固定）</text>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 110" width="820" height="110" role="img" font-family="'Hiragino Sans','Noto Sans JP','Yu Gothic',Meiryo,sans-serif">
+<title>完成状態からの幅優先探索。距離0から順に、全マスが埋まるまで広げる</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#52606d"/></marker></defs>
+<rect width="820" height="110" rx="10" fill="#fff"/>
+<rect x="20" y="25" width="110" height="60" rx="8" fill="#e8f6ec" stroke="#2e8b57" stroke-width="1.5"/>
+<text x="75.0" y="50.5" font-size="14" text-anchor="middle" fill="#1f2933" font-weight="bold">距離0</text>
+<text x="75.0" y="69.5" font-size="14" text-anchor="middle" fill="#1f2933">(0, 0)</text>
+<rect x="170" y="25" width="140" height="60" rx="8" fill="#eef4ff" stroke="#3b6fc4" stroke-width="1.5"/>
+<text x="240.0" y="50.5" font-size="14" text-anchor="middle" fill="#1f2933" font-weight="bold">距離1</text>
+<text x="240.0" y="69.5" font-size="14" text-anchor="middle" fill="#1f2933">18手で行ける組</text>
+<polyline points="130,55 170,55" fill="none" stroke="#52606d" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="350" y="25" width="150" height="60" rx="8" fill="#eef4ff" stroke="#3b6fc4" stroke-width="1.5"/>
+<text x="425.0" y="50.5" font-size="14" text-anchor="middle" fill="#1f2933" font-weight="bold">距離2</text>
+<text x="425.0" y="69.5" font-size="14" text-anchor="middle" fill="#1f2933">まだ来ていない組</text>
+<polyline points="310,55 350,55" fill="none" stroke="#52606d" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="540" y="25" width="70" height="60" rx="8" fill="#f3f4f6" stroke="#8a929e" stroke-width="1.5"/>
+<text x="575.0" y="60.0" font-size="14" text-anchor="middle" fill="#1f2933">…</text>
+<polyline points="500,55 540,55" fill="none" stroke="#52606d" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="650" y="25" width="150" height="60" rx="8" fill="#f3f4f6" stroke="#8a929e" stroke-width="1.5"/>
+<text x="725.0" y="50.5" font-size="14" text-anchor="middle" fill="#1f2933">全マスが</text>
+<text x="725.0" y="69.5" font-size="14" text-anchor="middle" fill="#1f2933">埋まるまで</text>
+<polyline points="610,55 650,55" fill="none" stroke="#52606d" stroke-width="1.6" marker-end="url(#a)"/>
+</svg>

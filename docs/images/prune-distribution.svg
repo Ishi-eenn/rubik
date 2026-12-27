@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 370" width="760" height="370" role="img" font-family="'Hiragino Sans','Noto Sans JP','Yu Gothic',Meiryo,sans-serif">
+<title>(sliceComb, twist)の距離ごとのマス数。最も多いのは距離7の582,492マス</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#52606d"/></marker></defs>
+<rect width="760" height="370" rx="10" fill="#fff"/>
+<text x="20" y="28" font-size="15" text-anchor="start" font-weight="bold" fill="#1f2933" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">(sliceComb, twist)の分布：距離ごとのマス数</text>
+<text x="78" y="62" font-size="13" text-anchor="end" font-weight="normal" fill="#1f2933" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">距離0</text>
+<rect x="90" y="45" width="1.0" height="22" rx="2" fill="#3b6fc4"/>
+<text x="99" y="62" font-size="13" text-anchor="start" font-weight="normal" fill="#1f2933" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">1</text>
+<text x="78" y="93" font-size="13" text-anchor="end" font-weight="normal" fill="#1f2933" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">距離1</text>
+<rect x="90" y="76" width="1.0" height="22" rx="2" fill="#3b6fc4"/>
+<text x="99" y="93" font-size="13" text-anchor="start" font-weight="normal" fill="#1f2933" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">4</text>
+<text x="78" y="124" font-size="13" text-anchor="end" font-weight="normal" fill="#1f2933" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">距離2</text>
+<rect x="90" y="107" width="1.0" height="22" rx="2" fill="#3b6fc4"/>
+<text x="99" y="124" font-size="13" text-anchor="start" font-weight="normal" fill="#1f2933" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">50</text>
+<text x="78" y="155" font-size="13" text-anchor="end" font-weight="normal" fill="#1f2933" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">距離3</text>
+<rect x="90" y="138" width="1.0" height="22" rx="2" fill="#3b6fc4"/>
+<text x="99" y="155" font-size="13" text-anchor="start" font-weight="normal" fill="#1f2933" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">586</text>
+<text x="78" y="186" font-size="13" text-anchor="end" font-weight="normal" fill="#1f2933" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">距離4</text>
+<rect x="90" y="169" width="5.9" height="22" rx="2" fill="#3b6fc4"/>
+<text x="103.94521469822762" y="186" font-size="13" text-anchor="start" font-weight="normal" fill="#1f2933" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">6,184</text>
+<text x="78" y="217" font-size="13" text-anchor="end" font-weight="normal" fill="#1f2933" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">距離5</text>
+<rect x="90" y="200" width="52.0" height="22" rx="2" fill="#3b6fc4"/>
+<text x="149.978327599349" y="217" font-size="13" text-anchor="start" font-weight="normal" fill="#1f2933" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">54,066</text>
+<text x="78" y="248" font-size="13" text-anchor="end" font-weight="normal" fill="#1f2933" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">距離6</text>
+<rect x="90" y="231" width="284.9" height="22" rx="2" fill="#3b6fc4"/>
+<text x="382.8799983519087" y="248" font-size="13" text-anchor="start" font-weight="normal" fill="#1f2933" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">296,322</text>
+<text x="78" y="279" font-size="13" text-anchor="end" font-weight="normal" fill="#1f2933" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">距離7</text>
+<rect x="90" y="262" width="560.0" height="22" rx="2" fill="#3b6fc4"/>
+<text x="658.0" y="279" font-size="13" text-anchor="start" font-weight="normal" fill="#1f2933" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">582,492</text>
+<text x="78" y="310" font-size="13" text-anchor="end" font-weight="normal" fill="#1f2933" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">距離8</text>
+<rect x="90" y="293" width="137.0" height="22" rx="2" fill="#3b6fc4"/>
+<text x="235.01681739835053" y="310" font-size="13" text-anchor="start" font-weight="normal" fill="#1f2933" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">142,520</text>
+<text x="78" y="341" font-size="13" text-anchor="end" font-weight="normal" fill="#1f2933" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">距離9</text>
+<rect x="90" y="324" width="1.0" height="22" rx="2" fill="#3b6fc4"/>
+<text x="99" y="341" font-size="13" text-anchor="start" font-weight="normal" fill="#1f2933" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">340</text>
+</svg>

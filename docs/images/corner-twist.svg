@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 300" width="780" height="300" role="img" font-family="'Hiragino Sans','Noto Sans JP','Yu Gothic',Meiryo,sans-serif">
+<title>URFの位置にある白・赤・緑のコーナーの向き。白がU面ならco=0、R面ならco=1、F面ならco=2</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#52606d"/></marker></defs>
+<rect width="780" height="300" rx="10" fill="#fff"/>
+<text x="140" y="30" font-size="16" text-anchor="middle" font-weight="bold" fill="#1f2933" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">co = 0</text>
+<polygon points="140,55 220,98 140,140 60,98" fill="#ffffff" stroke="#1f2933" stroke-width="2" stroke-linejoin="round"/>
+<text x="140" y="103" font-size="17" text-anchor="middle" font-weight="bold" fill="#1f2933">白●</text>
+<polygon points="60,98 140,140 140,230 60,188" fill="#6cc08b" stroke="#1f2933" stroke-width="2" stroke-linejoin="round"/>
+<text x="100" y="169" font-size="17" text-anchor="middle" font-weight="normal" fill="#1f2933">緑</text>
+<polygon points="220,98 140,140 140,230 220,188" fill="#e8746c" stroke="#1f2933" stroke-width="2" stroke-linejoin="round"/>
+<text x="180" y="169" font-size="17" text-anchor="middle" font-weight="normal" fill="#1f2933">赤</text>
+<text x="202" y="68" font-size="12" text-anchor="middle" font-weight="normal" fill="#1f2933" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">U面</text>
+<text x="78" y="222" font-size="12" text-anchor="middle" font-weight="normal" fill="#1f2933" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">F面</text>
+<text x="202" y="222" font-size="12" text-anchor="middle" font-weight="normal" fill="#1f2933" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">R面</text>
+<text x="390" y="30" font-size="16" text-anchor="middle" font-weight="bold" fill="#1f2933" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">co = 1</text>
+<polygon points="390,55 470,98 390,140 310,98" fill="#6cc08b" stroke="#1f2933" stroke-width="2" stroke-linejoin="round"/>
+<text x="390" y="103" font-size="17" text-anchor="middle" font-weight="normal" fill="#1f2933">緑</text>
+<polygon points="310,98 390,140 390,230 310,188" fill="#e8746c" stroke="#1f2933" stroke-width="2" stroke-linejoin="round"/>
+<text x="350" y="169" font-size="17" text-anchor="middle" font-weight="normal" fill="#1f2933">赤</text>
+<polygon points="470,98 390,140 390,230 470,188" fill="#ffffff" stroke="#1f2933" stroke-width="2" stroke-linejoin="round"/>
+<text x="430" y="169" font-size="17" text-anchor="middle" font-weight="bold" fill="#1f2933">白●</text>
+<text x="452" y="68" font-size="12" text-anchor="middle" font-weight="normal" fill="#1f2933" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">U面</text>
+<text x="328" y="222" font-size="12" text-anchor="middle" font-weight="normal" fill="#1f2933" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">F面</text>
+<text x="452" y="222" font-size="12" text-anchor="middle" font-weight="normal" fill="#1f2933" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">R面</text>
+<text x="640" y="30" font-size="16" text-anchor="middle" font-weight="bold" fill="#1f2933" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">co = 2</text>
+<polygon points="640,55 720,98 640,140 560,98" fill="#e8746c" stroke="#1f2933" stroke-width="2" stroke-linejoin="round"/>
+<text x="640" y="103" font-size="17" text-anchor="middle" font-weight="normal" fill="#1f2933">赤</text>
+<polygon points="560,98 640,140 640,230 560,188" fill="#ffffff" stroke="#1f2933" stroke-width="2" stroke-linejoin="round"/>
+<text x="600" y="169" font-size="17" text-anchor="middle" font-weight="bold" fill="#1f2933">白●</text>
+<polygon points="720,98 640,140 640,230 720,188" fill="#6cc08b" stroke="#1f2933" stroke-width="2" stroke-linejoin="round"/>
+<text x="680" y="169" font-size="17" text-anchor="middle" font-weight="normal" fill="#1f2933">緑</text>
+<text x="702" y="68" font-size="12" text-anchor="middle" font-weight="normal" fill="#1f2933" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">U面</text>
+<text x="578" y="222" font-size="12" text-anchor="middle" font-weight="normal" fill="#1f2933" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">F面</text>
+<text x="702" y="222" font-size="12" text-anchor="middle" font-weight="normal" fill="#1f2933" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">R面</text>
+<text x="390" y="275" font-size="14" text-anchor="middle" font-weight="normal" fill="#1f2933" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">URFの3面をU → R → Fの順（時計回り）に見て、白が0番目／1番目／2番目にある</text>
+</svg>

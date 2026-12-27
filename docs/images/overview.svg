@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 610" width="800" height="610" role="img" font-family="'Hiragino Sans','Noto Sans JP','Yu Gothic',Meiryo,sans-serif">
+<title>全体の流れ。1 手順を読む、2 崩れたキューブを作る、3 座標に変換する、4 2フェーズで探索する、5 一番短い解を出力する、の順に進む</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#52606d"/></marker></defs>
+<rect width="800" height="610" rx="10" fill="#fff"/>
+<rect x="30" y="20" width="270" height="50" rx="8" fill="#f3f4f6" stroke="#8a929e" stroke-width="1.5"/>
+<text x="165.0" y="50.0" font-size="14" text-anchor="middle" fill="#1f2933">1. 手順を読む</text>
+<text x="325" y="50.0" font-size="13.5" text-anchor="start" font-weight="normal" fill="#1f2933" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">入力の例：F R U2 B&#x27; L&#x27; D&#x27;</text>
+<rect x="30" y="105" width="270" height="50" rx="8" fill="#eef4ff" stroke="#3b6fc4" stroke-width="1.5"/>
+<text x="165.0" y="135.0" font-size="14" text-anchor="middle" fill="#1f2933">2. 崩れたキューブを作る</text>
+<text x="325" y="135.0" font-size="13.5" text-anchor="start" font-weight="normal" fill="#1f2933" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">完成状態のキューブに、入力の手順を順に適用する</text>
+<rect x="30" y="190" width="270" height="50" rx="8" fill="#eef4ff" stroke="#3b6fc4" stroke-width="1.5"/>
+<text x="165.0" y="220.0" font-size="14" text-anchor="middle" fill="#1f2933">3. 座標に変換する</text>
+<text x="325" y="220.0" font-size="13.5" text-anchor="start" font-weight="normal" fill="#1f2933" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">キューブの状態を、探索しやすい整数の組で表す</text>
+<rect x="30" y="275" width="450" height="215" rx="10" fill="#f6fbf8" stroke="#2e8b57" stroke-width="1.5"/>
+<text x="50" y="302" font-size="14" text-anchor="start" font-weight="bold" fill="#1f2933" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">4. 2フェーズで探索する</text>
+<rect x="50" y="318" width="230" height="56" rx="8" fill="#e8f6ec" stroke="#2e8b57" stroke-width="1.5"/>
+<text x="165.0" y="341.5" font-size="14" text-anchor="middle" fill="#1f2933" font-weight="bold">Phase 1</text>
+<text x="165.0" y="360.5" font-size="14" text-anchor="middle" fill="#1f2933">向きをそろえる</text>
+<rect x="50" y="412" width="230" height="56" rx="8" fill="#e8f6ec" stroke="#2e8b57" stroke-width="1.5"/>
+<text x="165.0" y="435.5" font-size="14" text-anchor="middle" fill="#1f2933" font-weight="bold">Phase 2</text>
+<text x="165.0" y="454.5" font-size="14" text-anchor="middle" fill="#1f2933">正しい位置へ並べて完成させる</text>
+<polyline points="165,374 165,412" fill="none" stroke="#52606d" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="280,440 315,440 315,346 280,346" fill="none" stroke="#52606d" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="326" y="378" font-size="12.5" text-anchor="start" font-weight="normal" fill="#1f2933" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">解が見つかったら、</text>
+<text x="326" y="397" font-size="12.5" text-anchor="start" font-weight="normal" fill="#1f2933" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">もっと短い解を探す</text>
+<text x="326" y="416" font-size="12.5" text-anchor="start" font-weight="normal" fill="#1f2933" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">（制限時間まで）</text>
+<rect x="560" y="342" width="210" height="76" rx="8" fill="#fff6dd" stroke="#b8860b" stroke-width="1.5"/>
+<text x="665.0" y="366.0" font-size="14" text-anchor="middle" fill="#1f2933" font-weight="bold">移動表・枝刈り表</text>
+<text x="665.0" y="385.0" font-size="14" text-anchor="middle" fill="#1f2933">探索を速くするための表</text>
+<text x="665.0" y="404.0" font-size="14" text-anchor="middle" fill="#1f2933">探索の前に約0.15秒で作る</text>
+<polyline points="560,380 480,380" fill="none" stroke="#52606d" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="30" y="535" width="270" height="50" rx="8" fill="#f3f4f6" stroke="#8a929e" stroke-width="1.5"/>
+<text x="165.0" y="565.0" font-size="14" text-anchor="middle" fill="#1f2933">5. 一番短い解を出力する</text>
+<text x="325" y="565.0" font-size="13.5" text-anchor="start" font-weight="normal" fill="#1f2933" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">出力の例：D L B U2 R&#x27; F&#x27;</text>
+<polyline points="165,70 165,105" fill="none" stroke="#52606d" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="165,155 165,190" fill="none" stroke="#52606d" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="165,240 165,275" fill="none" stroke="#52606d" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="165,490 165,535" fill="none" stroke="#52606d" stroke-width="1.6" marker-end="url(#a)"/>
+</svg>
