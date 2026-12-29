@@ -96,6 +96,65 @@ demo-cli: $(NAME)
 	$(call demo_title,"5. ステップ分割表示")
 	./$(NAME) -s "$(DEMO_MIX)"
 
+# レビュー項目 Error management の確認 (空のスクランブル以外は exit code 1 になる)
+test-errors: $(NAME)
+	$(call demo_title,"引数なし")
+	./$(NAME); echo "exit code: $$?"
+	$(call demo_title,"引数が多すぎる")
+	./$(NAME) "R U" "F"; echo "exit code: $$?"
+	$(call demo_title,"不正な引数")
+	./$(NAME) -x "R"; echo "exit code: $$?"
+	./$(NAME) -g abc; echo "exit code: $$?"
+	$(call demo_title,"不正な手順")
+	./$(NAME) "R M U"; echo "exit code: $$?"
+	./$(NAME) "R3"; echo "exit code: $$?"
+	./$(NAME) "R U2'"; echo "exit code: $$?"
+	./$(NAME) "RU"; echo "exit code: $$?"
+	$(call demo_title,"空のスクランブル (エラーではなく 0 手)")
+	./$(NAME) ""; echo "exit code: $$?"
+
+# レビュー項目 Simple position の確認 (4〜5 手のスクランブルを解いて 3D 表示。q で終了)
+# make test-simple SIMPLE_MIX="F R U2 B'"   のように変更できる
+SIMPLE_MIX ?= R U F' L2 D
+
+test-simple: $(NAME)
+	./$(NAME) -v "$(SIMPLE_MIX)"
+
+# レビュー項目 Complex position の確認 (5〜20 手のスクランブルを解いて 3D 表示。q で終了)
+# make test-complex COMPLEX_MIX="..."   のように変更できる
+COMPLEX_MIX ?= R F2 R2 U L' F2 U' B' L2 R D B' R' B2 L2 F2 L2 R2 U2 D2
+
+test-complex: $(NAME)
+	./$(NAME) -v "$(COMPLEX_MIX)"
+
+# レビュー項目 Random position の確認 (20 手より長いランダムなスクランブルを解いて 3D 表示。q で終了)
+# make test-random RANDOM_LEN=40 RANDOM_SEED=7   のように変更できる
+#   (RANDOM_SEED を指定しなければ毎回違うスクランブル)
+RANDOM_LEN  ?= 30
+RANDOM_SEED ?=
+
+test-random: $(NAME)
+	./$(NAME) -v -g $(RANDOM_LEN) $(if $(RANDOM_SEED),--seed $(RANDOM_SEED))
+
+# レビュー項目 Performance の確認 (30 手より長いスクランブルを続けて解き、最後の行に平均手数と時間を出す)
+# make test-performance PERF_LEN=50 PERF_N=20 PERF_SEED=7   のように変更できる
+#   (PERF_SEED を指定しなければ毎回違うスクランブル)
+PERF_LEN  ?= 40
+PERF_N    ?= 10
+PERF_SEED ?=
+
+test-performance: $(NAME)
+	./$(NAME) -g $(PERF_LEN) -n $(PERF_N) $(if $(PERF_SEED),--seed $(PERF_SEED))
+
+# レビュー項目 Distance-20 の確認 (最短でも 20 手かかる superflip を解いて 3D 表示。q で終了)
+# make test-distance20 D20_TIME=2500   探索時間 (ms) を延ばして、より短い解を探す
+# make test-distance20 D20_MIX="..."   別の手順を試す
+D20_MIX  ?= U R2 F B R B2 R U2 L B2 R U' D' R2 F R' L B2 U2 F2
+D20_TIME ?=
+
+test-distance20: $(NAME)
+	./$(NAME) -v $(if $(D20_TIME),-t $(D20_TIME)) "$(D20_MIX)"
+
 visual: $(NAME)
 	./$(NAME) -v -s -a $(VIS_ALGO) -g $(VIS_LEN) $(VIS_SEED_OPT)
 
@@ -110,7 +169,7 @@ fclean: clean
 
 re: fclean all
 
-.PHONY: all test leaks demo demo-cli visual visual-2x2 clean fclean re
+.PHONY: all test test-errors test-simple test-complex test-random test-performance test-distance20 leaks demo demo-cli visual visual-2x2 clean fclean re
 
 -include $(LIB_OBJS:.o=.d) $(APP_OBJS:.o=.d) $(TEST_OBJ:.o=.d)
 
